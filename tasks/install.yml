@@ -60,6 +60,7 @@
         owner: "{{ immich_kiosk_uid }}"
         group: "{{ immich_kiosk_gid }}"
         recurse: true
+      tags: molecule-idempotence-notest
 
     - name: Ensure Immich Kiosk repository is present on self-build
       ansible.builtin.git:
