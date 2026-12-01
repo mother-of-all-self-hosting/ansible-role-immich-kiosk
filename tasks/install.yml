@@ -115,6 +115,9 @@
     mode: "0644"
   register: immich_kiosk_systemd_service_result
 
+- name: Determine whether Immich Kiosk container is stale
+  ansible.builtin.include_tasks: "{{ role_path }}/tasks/util/determine_container_staleness.yml"
+
 - name: Determine whether Immich Kiosk needs a restart
   ansible.builtin.set_fact:
     immich_kiosk_restart_necessary: >-
@@ -126,4 +129,5 @@
         or immich_kiosk_network_creation_result_ansible_module.changed | default(false)
         or immich_kiosk_network_creation_result_command.changed | default(false)
         or immich_kiosk_systemd_service_result.changed | default(false)
+        or immich_kiosk_container_stale | bool
       }}
