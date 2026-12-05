@@ -18,6 +18,8 @@ immich_kiosk_base_path: "/{{ immich_kiosk_identifier }}"
 # renovate: datasource=docker depName=ghcr.io/damongolding/immich-kiosk versioning=semver
 immich_kiosk_version: 0.48.1
 
+immich_kiosk_architecture: amd64
+
 immich_kiosk_uid: ""
 immich_kiosk_gid: ""
 
