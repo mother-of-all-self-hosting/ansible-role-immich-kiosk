@@ -53,6 +53,10 @@ Tests a standard Immich Kiosk installation.
 
 Tests a standard Immich Kiosk installation with self-building the container image.
 
+### `default-stale-container`
+
+Tests that Immich Kiosk is still considered to need a restart when its configuration changed, but the service was not restarted afterwards (e.g. because a previous run failed midway).
+
 ## Running
 
 Configuration validation can be tested locally without Docker or an Immich server:
